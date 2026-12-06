@@ -423,6 +423,235 @@ footer strong {
   border-color: rgba(255,255,255,0.1);
 }
 
+/* Verification badge */
+
+.verification-badge {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  vertical-align: -4px;
+  filter: drop-shadow(0 2px 4px rgba(90,170,225,0.25));
+}
+
+.post-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.verification-card {
+  padding: 22px;
+  border-radius: 23px;
+}
+
+.verification-card-title,
+.admin-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.verification-card-title h2,
+.admin-heading h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.verification-card > p {
+  color: #718198;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.verification-reason {
+  display: block;
+  width: 100%;
+  min-height: 75px;
+  resize: vertical;
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 14px;
+  outline: none;
+  background: rgba(240,247,255,.65);
+  color: #34445c;
+  font: inherit;
+}
+
+.verification-status {
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.verification-status.pending {
+  background: rgba(255,202,120,.18);
+  color: #a8752b;
+}
+
+.verification-status.approved {
+  background: rgba(131,202,255,.18);
+  color: #438fc5;
+}
+
+.verification-status.rejected {
+  background: rgba(240,130,150,.15);
+  color: #b65b72;
+}
+
+.notice-text {
+  display: block;
+  margin-top: 10px;
+  color: #6b9fca;
+}
+
+.admin-toggle {
+  font-size: 12px;
+  padding: 0 10px;
+}
+
+.admin-panel {
+  position: relative;
+  z-index: 30;
+  width: min(900px, 90%);
+  margin: 18px auto;
+  padding: 22px;
+  border-radius: 22px;
+}
+
+.admin-heading {
+  justify-content: space-between;
+}
+
+.close-admin {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 25px;
+}
+
+.demo-warning {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255,190,110,.16);
+  color: #a8752b;
+  font-size: 12px;
+}
+
+.admin-panel h3 {
+  margin: 22px 0 12px;
+  font-size: 15px;
+}
+
+.admin-empty {
+  color: #8797aa;
+  font-size: 13px;
+}
+
+.request-row,
+.verified-row,
+.grant-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(150,180,210,.2);
+}
+
+.request-row > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.request-row span {
+  color: #718198;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.request-row small {
+  font-size: 11px;
+}
+
+.request-state.pending { color: #b98236; }
+.request-state.approved { color: #438fc5; }
+.request-state.rejected { color: #b65b72; }
+
+.request-actions {
+  display: flex;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.approve-button,
+.reject-button {
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.approve-button {
+  background: rgba(131,202,255,.25);
+  color: #438fc5;
+}
+
+.reject-button {
+  background: rgba(240,130,150,.14);
+  color: #b65b72;
+}
+
+.grant-row input {
+  min-width: 0;
+  flex: 1;
+  padding: 11px;
+  border: 1px solid rgba(150,180,210,.35);
+  border-radius: 10px;
+  background: rgba(255,255,255,.45);
+  color: inherit;
+}
+
+.verified-row > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.dark .verification-card,
+.dark .admin-panel {
+  background: rgba(28,39,57,.82);
+  border-color: rgba(255,255,255,.08);
+}
+
+.dark .verification-card > p {
+  color: #b0bfd3;
+}
+
+.dark .verification-reason,
+.dark .grant-row input {
+  background: rgba(255,255,255,.07);
+  border-color: rgba(255,255,255,.1);
+  color: #e6edf7;
+}
+
+.dark .request-row,
+.dark .verified-row {
+  border-color: rgba(255,255,255,.1);
+}
+
 @media (max-width: 760px) {
   .topbar {
     padding: 14px 5%;
@@ -485,6 +714,25 @@ footer strong {
     width: 92%;
     gap: 12px;
     flex-wrap: wrap;
+  }
+
+  .admin-panel {
+    width: 92%;
+    padding: 17px;
+  }
+
+  .request-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .grant-row {
+    align-items: stretch;
+  }
+
+  .admin-toggle {
+    max-width: 85px;
+    white-space: normal;
   }
 }
 
